@@ -1,0 +1,12 @@
+vendor/
+.idea/
+uploads/
+*.pdf
+images/
+Misc/
+*.csv
+*.mp4
+.env
+google-config.php
+Google_client_secret_key.json
+google-callback.php

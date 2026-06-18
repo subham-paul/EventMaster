@@ -1,0 +1,81 @@
+Project Name: EventMaster
+
+Project Description:
+EventMaster is a comprehensive web-based event management system designed to facilitate event discovery, booking, and administration. It provides functionalities for users to browse events, book services, make payments, and receive automated receipts. Administrators have a dedicated panel to manage events, services, and user data. The project emphasizes a full-stack approach, integrating various modern web technologies and third-party APIs for enhanced features.
+
+Core Technologies:
+- Backend: PHP
+- Database: MySQL
+- Frontend: HTML5, CSS3, JavaScript
+- Server: laragon/Nginx (implied by PHP)
+
+Key Features and Modules:
+
+1.  User Authentication & Authorization:
+    *   User Registration and Login (`signup.php`, `login.php`).
+    *   Google OAuth 2.0 Integration for secure third-party login (`google-login.php`).
+    *   Session Management for maintaining user state.
+    *   Role-Based Access Control (RBAC) separating user and admin functionalities.
+
+2.  Event Management:
+    *   Dynamic display of events on the homepage and services page (`index.php`, `services.php`).
+    *   Carousel for featured event images (`index.php`).
+    *   Event booking functionality (`book.php`).
+
+3.  Payment Gateway Integration:
+    *   Razorpay integration for secure online payments (`payment/razorpay.php`).
+    *   Payment success and cancellation handling (`payment/success.php`, `payment/cancel.php`).
+
+4.  Admin Panel:
+    *   Dedicated dashboard for administrators (`admin/dashboard.php`).
+    *   CRUD (Create, Read, Update, Delete) operations for managing event services (`admin/add-service.php`, `admin/edit-service.php`, `admin/delete-service.php`).
+
+5.  User Dashboard:
+    *   Personalized dashboard for logged-in users (`user/dashboard.php`).
+    *   Ability to view and download booking receipts (`user/receipt.php`).
+
+6.  Communication & Notifications:
+    *   Contact form for user inquiries (`contact.php`).
+    *   Email sending functionality using PHPMailer for transactional emails (e.g., booking confirmations, contact form submissions) (`send-mail.php`).
+
+7.  Document Generation:
+    *   Automated generation of PDF receipts using the Dompdf library (`user/receipt.php` likely).
+
+8.  Frontend & UI/UX:
+    *   Responsive web design using HTML5, CSS3 (Flexbox/Grid) for optimal viewing across devices.
+    *   Interactive elements powered by JavaScript (`assets/js/script.js`).
+    *   Modern styling with custom CSS (`assets/css/style.css`).
+
+Third-Party Libraries & APIs:
+-   `dompdf/dompdf`: For generating PDF documents (e.g., receipts).
+-   `google/apiclient`: Google API Client Library, primarily used for Google OAuth 2.0.
+-   `phpmailer/phpmailer`: For sending emails via PHP.
+-   Composer: PHP dependency manager for managing the above libraries.
+-   Razorpay API: For payment processing.
+-   Font Awesome: For icons.
+-   Google Fonts: For custom typography.
+
+Project Structure:
+-   `admin/`: Contains PHP files for administrator functionalities (dashboard, service management).
+-   `assets/`: Stores static assets like CSS, JavaScript, and images.
+    -   `assets/css/`: Stylesheets (e.g., `style.css`).
+    -   `assets/js/`: JavaScript files (e.g., `script.js`).
+    -   `assets/images/`: Image assets.
+-   `config/`: Configuration files, including database connection (`db.php`) and environment loader (`env_loader.php`).
+-   `includes/`: Reusable PHP components like headers and footers (`header.php`, `footer.php`).
+-   `payment/`: Files related to payment gateway integration (Razorpay success, cancel, processing).
+-   `user/`: Contains PHP files for user-specific functionalities (dashboard, receipts).
+-   `vendor/`: Composer-managed third-party libraries.
+-   Root Directory Files:
+    -   `index.php`: Homepage.
+    -   `about.php`: About Us page.
+    -   `book.php`: Event booking page.
+    -   `contact.php`: Contact Us page.
+    -   `google-login.php`: Handles Google OAuth login.
+    -   `login.php`: User login page.
+    -   `logout.php`: User logout script.
+    -   `send-mail.php`: Handles sending emails (e.g., from contact form).
+    -   `services.php`: Displays available event services.
+    -   `signup.php`: User registration page.
+    -   `composer.json`, `composer.lock`: Composer dependency management files.
+    -   `.htaccess`, `.gitignore`, `README.md`: Standard project configuration files.
